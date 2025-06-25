@@ -1,0 +1,13 @@
+基于 IOB 标签的评估报告 (使用 spacy.blank('en') 分词器, lg 模型):
+              precision    recall  f1-score   support
+
+         LOC       0.70      0.82      0.76      1668
+        MISC       0.09      0.58      0.16       702
+         ORG       0.48      0.36      0.41      1661
+         PER       0.84      0.73      0.78      1617
+
+   micro avg       0.40      0.63      0.49      5648
+   macro avg       0.53      0.62      0.53      5648
+weighted avg       0.60      0.63      0.59      5648
+
+评估时间: 2025-06-02T23:00:08.686310

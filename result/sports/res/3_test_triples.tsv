@@ -1,0 +1,115 @@
+subject	predicate	object
+Arsenal	score	2
+Derby	score	2
+Arsenal	played_against	Derby
+Chelsea	score	2
+Everton	score	2
+Chelsea	played_against	Everton
+Coventry	score	1
+Tottenham	score	2
+Coventry	played_against	Tottenham
+Leicester	score	1
+Blackburn	score	1
+Leicester	played_against	Blackburn
+Liverpool	score	0
+Sheffield	score	1
+Liverpool	played_against	Sheffield
+Middlesbrough	score	0
+Leeds	score	0
+Middlesbrough	played_against	Leeds
+Southampton	score	0
+Aston	score	1
+Southampton	played_against	Aston
+Sunderland	score	1
+Wimbledon	score	3
+Sunderland	played_against	Wimbledon
+Barnsley	score	3
+Southend	score	0
+Barnsley	played_against	Southend
+Birmingham	score	0
+Grimsby	score	0
+Birmingham	played_against	Grimsby
+Charlton	score	2
+Swindon	score	0
+Charlton	played_against	Swindon
+Crystal	score	2
+Crystal Palace	score	2
+Crystal	played_against	Crystal Palace
+Huddersfield	score	2
+Norwich	score	0
+Huddersfield	played_against	Norwich
+Ipswich	score	0
+Wolverhampton	score	0
+Ipswich	played_against	Wolverhampton
+Manchester	score	3
+Manchester City	score	2
+Manchester	played_against	Manchester City
+Oldham	score	0
+Queens	score	2
+Oldham	played_against	Queens
+Port	score	0
+Port Vale	score	1
+Port	played_against	Port Vale
+Sheffield	score	1
+Sheffield United	score	0
+Sheffield	played_against	Sheffield United
+Stoke	score	2
+Tranmere	score	0
+Stoke	played_against	Tranmere
+Barnet	score	3
+Wycombe	score	3
+Barnet	played_against	Wycombe
+Blackpool	score	0
+Hednesford	score	1
+Blackpool	played_against	Hednesford
+Bristol	score	9
+Bristol City	score	2
+Bristol	played_against	Bristol City
+Cambridge	score	0
+Cambridge United	score	2
+Cambridge	played_against	Cambridge United
+Carlisle	score	1
+Darlington	score	0
+Carlisle	played_against	Darlington
+Chester	score	1
+Boston	score	0
+Chester	played_against	Boston
+Chesterfield	score	2
+Scarborough	score	0
+Chesterfield	played_against	Scarborough
+Enfield	score	1
+Peterborough	score	1
+Enfield	played_against	Peterborough
+Hull	score	1
+Crewe	score	5
+Hull	played_against	Crewe
+Leyton	score	1
+Leyton Orient	score	2
+Leyton	played_against	Leyton Orient
+Luton	score	2
+Boreham	score	1
+Luton	played_against	Boreham
+Mansfield	score	0
+Stockport	score	3
+Mansfield	played_against	Stockport
+Notts	score	3
+Notts County	score	1
+Notts	played_against	Notts County
+Preston	score	2
+York	score	3
+Preston	played_against	York
+Sudbury	score	1
+Sudbury Town	score	3
+Sudbury	played_against	Sudbury Town
+Walsall	score	1
+Burnley	score	1
+Walsall	played_against	Burnley
+Watford	score	5
+Ashford	score	0
+Watford	played_against	Ashford
+Wrexham	score	2
+Scunthorpe	score	2
+Wrexham	played_against	Scunthorpe
+Cardiff	score	0
+Gillingham	score	2
+Cardiff	played_against	Gillingham

@@ -1,93 +1,100 @@
-# finalkg
+#### predict_entities_lg.py
+
+python scripts/predict_entities_lg.py
+
+该脚本实现了以下功能：
+加载SpaCy数据：从.spacy文件中加载文档数据。
+实体识别：使用SpaCy的en_core_web_lg模型对文档进行实体识别。
+类型映射：将识别的实体类型映射到CoNLL-2003标准的类型。
+保存结果：将预测的实体及其类型保存到CSV和JSON文件中。
+统计实体计数：统计每种CoNLL-2003实体类型的出现次数。
 
 
+#### evaluate_lg.py
 
-## Getting started
+python scripts/evaluate_lg.py
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+加载预测结果和真实标注数据：
+从JSON文件中加载预测的实体识别结果。
+从SpaCy格式的.spacy文件中加载真实标注数据。
+将预测和真实标注转换为IOB标签格式：
+使用spacy.blank('en')分词器对文本进行分词。
+将预测的实体和真实标注转换为IOB标签序列。
+评估预测结果：
+使用seqeval库对预测的IOB标签和真实标注的IOB标签进行评估。
+生成评估报告，包括精确度（Precision）、召回率（Recall）和F1分数（F1 Score）。
+保存评估结果：
+将评估报告保存到指定的输出目录中。
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
-## Add your files
+#### dataset.py
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+python scripts/dataset.py
 
+load_conll_data(file_path) 函数:
+
+接收 CoNLL 格式文件的路径作为输入。
+逐行读取文件，提取词语（第一列）和实体标签（第四列）。
+当遇到空行时，表示一个句子的结束。
+创建一个 spaCy Doc 对象，并将提取的词语添加到其中。
+遍历实体标签，根据 'B-' 和 'I-' 前缀识别命名实体的起始和结束位置以及类型。
+创建 Span 对象来表示识别出的实体，并将其添加到 doc.ents 中。
+返回包含 Doc 对象的列表。
+save_spacy_format(data, output_path, nlp) 函数:
+
+与之前的代码相同，用于将 spaCy Doc 对象列表保存为 .spacy 格式。
+if __name__ == "__main__": 代码块:
+
+初始化一个空的 spaCy 英文语言模型 (nlp = spacy.blank("en")).
+指定数据集目录为 "conll2003"。
+构建训练集、验证集和测试集文件的完整路径。
+分别调用 load_conll_data 函数加载数据。
+调用 save_spacy_format 函数将加载的数据保存为 train.spacy, dev.spacy, 和 test.spacy 文件。
+打印转换完成的消息。
+
+#### refer.py 构建知识图谱项目
+
+python scripts/refer.py
+
+
+#### test.py 仿照项目进行知识图谱搭建
+
+python scripts/test.py
+
+实现了以下任务：
+
+实体识别： 使用 SpaCy 预训练模型进行命名实体识别和分类。
+关系抽取： 尝试使用 SpaCy 的依存句法分析提取实体之间的关系，但方法较为基础，未使用 Matcher 或 Pattern Matching。
+知识图谱： 将抽取的实体和关系整理为类似三元组的结构（在 Pandas DataFrame 中），并使用 NetworkX 进行了可视化（选做）。
+
+
+代码尚未完全实现的任务包括：
+
+微调自定义 NER 模型（加分项）。
+使用 SpaCy 的 Matcher 或 Pattern Matching 进行更精确的关系抽取。
+准确地从示例句子中提取出特定的关系类型（如 "affiliated_with" 和 "travels_to"）。
+将知识图谱数据保存到 .csv 或 .json 文件。
+
+
+python -m spacy train config.cfg --paths.train ./train.spacy --paths.dev ./dev.spacy
+
+
+![alt text](add9be0165266d306f914dba734b2a3.png)
+
+#### predict_model.py
+
+python scripts/predict_model.py
+
+训练后的模型进行预测
+输出：
 ```
-cd existing_repo
-git remote add origin https://git.nju.edu.cn/OnlyWon/finalkg.git
-git branch -M main
-git push -uf origin main
+映射后的预测实体和计数已成功保存到 res\test_predicted_entities_new_model.json
+映射后的预测实体和计数已成功保存到 JSON 文件完成 (基于新训练的模型)。
 ```
 
-## Integrate with your tools
 
-- [ ] [Set up project integrations](https://git.nju.edu.cn/OnlyWon/finalkg/-/settings/integrations)
+#### evaluate_model.py
 
-## Collaborate with your team
+python scripts/evaluate_model.py
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+评估新模型的预测结果
