@@ -16,7 +16,7 @@ validation = TriplesFactory.from_path(valid_path)
 testing = TriplesFactory.from_path(test_path)
 
 # 保存训练结果的目录
-save_dir = '../output/custom_ComplEx_from_tsv'
+save_dir = '../output/custom_DistMult_from_tsv'
 os.makedirs(save_dir, exist_ok=True)
 
 print(f"训练集三元组数: {len(training.triples)}")
@@ -28,7 +28,7 @@ result = pipeline(
     training=training,
     validation=validation,
     testing=testing,
-    model='ComplEx',
+    model='DistMult',
     training_kwargs={"num_epochs": 500},  # 增加轮数
     model_kwargs={"embedding_dim": 200},  # 增加维度
     evaluation_kwargs={"batch_size": 32},

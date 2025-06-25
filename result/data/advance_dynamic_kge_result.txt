@@ -1,0 +1,49 @@
+PS E:\our_nlp_project_0625_1703\finalkg\advance> python dynamic_kge.py
+⚠️ 第49行不足4列，已跳过：['many reasons', 'exist', '0']
+⚠️ 第139行不足4列，已跳过：['need', 'exist', '0']
+⚠️ 第261行不足4列，已跳过：['tough matches', 'exist', '2']
+⚠️ 第299行不足4列，已跳过：['stabbings', 'exist', '2']
+⚠️ 第552行不足4列，已跳过：['disorder', 'exist', '4']
+⚠️ 第587行不足4列，已跳过：['Gothenburg', 'go through', '4']
+⚠️ 第612行不足4列，已跳过：['parks', 'exist', '4']
+⚠️ 第1071行不足4列，已跳过：['overall champion', 'exist', '8']
+⚠️ 第1208行不足4列，已跳过：['STATEMENT', 'be', 'REASONS']
+⚠️ 第1218行不足4列，已跳过：['goals', 'give', 'victory']
+⚠️ 第1219行不足4列，已跳过：['ATHLETICS MASTERKOVA', 'break IN', 'DAYS']
+⚠️ 第1414行不足4列，已跳过：['']
+⚠️ 第141行不足4列，已跳过：['possibility', 'exist', '0']
+⚠️ 第252行不足4列，已跳过：['intent', 'exist', '2']
+⚠️ 第640行不足4列，已跳过：['']
+⚠️ 第641行不足4列，已跳过：['']
+⚠️ 第642行不足4列，已跳过：['']
+{'head': '\ufeffentity1', 'relation': 'relation', 'tail': 'entity2', 'timestamp': '0'}
+{'head': '\ufeffentity1', 'relation': 'relation', 'tail': 'entity2', 'timestamp': '0'}
+Epoch 0 Loss: 0.1322
+Epoch 1 Loss: 0.0020
+Epoch 2 Loss: 0.0007
+Epoch 3 Loss: 0.0003
+Epoch 4 Loss: 0.0001
+Epoch 5 Loss: 0.0001
+Epoch 6 Loss: 0.0000
+Epoch 7 Loss: 0.0000
+Epoch 8 Loss: 0.0000
+Epoch 9 Loss: 0.0000
+⚠️ 跳过了 522 个包含未知实体或关系的测试样本
+评估前样本数: 115
+head         entity1
+relation     relation
+tail          entity2
+timestamp           0
+h_id                0
+t_id              636
+r_id                0
+Name: 0, dtype: object
+✅ Evaluated 115 triples
+MRR: 0.0030
+Hits@1: 0.0000
+Hits@10: 0.0000
+已有的实体名称： ['\ufeffentity1', 'Alba', 'former player', 'Brazilian', 'Jose Valentin', 'Simon Frenz', 'old nun', 'winners', 'Fiorentina', 'people']
+关系: coach，时间戳: 0
+关系: coach since，时间戳: 4
+预测的尾实体： ['Brazilian', 'Jose Valentin', 'Alba', '\ufeffentity1', 'former player']
+PS E:\our_nlp_project_0625_1703\finalkg\advance> 

@@ -99,6 +99,7 @@ result/
 ├── entity_summary_*.json              # 每个数据子集的统计/归类摘要
 ├── *_relation_tuples.csv              # 构建出的三元组（实体1, 关系, 实体2）
 ├── data/*.spacy                       # NER训练所用二进制格式
+├── data/*.txt/png                       # 知识表示学习的输出结果以及动态知识图谱的输出结果和可视化图像
 ├── eval_res/*.txt                     # 不同模型的实体识别评估报告
 ├── incre/*.tsv                        # KGE模型输入的三元组（基础 & 增量）
 ├── sportsres/                         # 领域数据处理结果（sports）
