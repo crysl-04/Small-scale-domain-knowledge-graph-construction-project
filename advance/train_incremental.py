@@ -5,14 +5,18 @@ import random
 from model import TransE
 from utils import load_id_mapping, load_triples, evaluate_model
 
+
 class Logger:
     def __init__(self, filepath):
         self.file = open(filepath, "a", encoding="utf-8")
+
     def write(self, message):
         print(message)
         self.file.write(message + "\n")
+
     def close(self):
         self.file.close()
+
 
 def generate_negative_sample(triple, n_entities):
     h, r, t = triple
@@ -21,6 +25,7 @@ def generate_negative_sample(triple, n_entities):
     else:
         t = random.randint(0, n_entities - 1)
     return (h, r, t)
+
 
 def train_incremental(
     train_path,
@@ -42,9 +47,10 @@ def train_incremental(
     rel2id = load_id_mapping(relation2id_path)
     train_triples = load_triples(train_path, ent2id, rel2id)
     valid_triples = load_triples(valid_path, ent2id, rel2id)
-    test_triples  = load_triples(test_path, ent2id, rel2id)
+    test_triples = load_triples(test_path, ent2id, rel2id)
 
-    logger.write(f"Loaded {len(train_triples)} training triples, {len(valid_triples)} validation triples, and {len(test_triples)} test triples.")
+    logger.write(
+        f"Loaded {len(train_triples)} training triples, {len(valid_triples)} validation triples, and {len(test_triples)} test triples.")
     logger.write(f"Entities: {len(ent2id)}, Relations: {len(rel2id)}")
 
     n_entities = len(ent2id)
@@ -53,7 +59,7 @@ def train_incremental(
     model = TransE(n_entities, n_relations, embedding_dim).to(device)
 
     if os.path.exists(old_model_path):
-        logger.write("✅ Loading pretrained model...")
+        logger.write("Loading pretrained model...")
         checkpoint = torch.load(old_model_path, map_location=device)
 
         # 兼容两种保存格式：如果有 'model_state_dict' 字段，优先用它
@@ -63,8 +69,10 @@ def train_incremental(
             old_state_dict = checkpoint
 
         # 找出旧实体、关系embedding权重的键（一般是 ent_embeddings.weight 和 rel_embeddings.weight）
-        old_ent_emb_keys = [k for k in old_state_dict.keys() if "ent_embeddings" in k]
-        old_rel_emb_keys = [k for k in old_state_dict.keys() if "rel_embeddings" in k]
+        old_ent_emb_keys = [
+            k for k in old_state_dict.keys() if "ent_embeddings" in k]
+        old_rel_emb_keys = [
+            k for k in old_state_dict.keys() if "rel_embeddings" in k]
 
         old_num_entities = None
         old_num_relations = None
@@ -77,8 +85,10 @@ def train_incremental(
                 old_num_relations = old_state_dict[k].shape[0]
                 break
 
-        logger.write(f"ℹ️ Extending from {old_num_entities} to {n_entities} entities.")
-        logger.write(f"ℹ️ Extending from {old_num_relations} to {n_relations} relations.")
+        logger.write(
+            f"ℹ️ Extending from {old_num_entities} to {n_entities} entities.")
+        logger.write(
+            f"ℹ️ Extending from {old_num_relations} to {n_relations} relations.")
 
         # 先加载旧embedding参数到新模型对应位置
         with torch.no_grad():
@@ -106,7 +116,8 @@ def train_incremental(
         for i in range(0, len(train_triples), batch_size):
             batch = train_triples[i:i+batch_size]
             pos_batch = torch.tensor(batch, dtype=torch.long).to(device)
-            neg_batch = [generate_negative_sample(triple, n_entities) for triple in batch]
+            neg_batch = [generate_negative_sample(
+                triple, n_entities) for triple in batch]
             neg_batch = torch.tensor(neg_batch, dtype=torch.long).to(device)
 
             optimizer.zero_grad()
@@ -120,7 +131,8 @@ def train_incremental(
 
         if (epoch + 1) % 5 == 0:
             logger.write(f"📊 Validation at epoch {epoch+1}:")
-            evaluate_model(model, valid_triples, n_entities, device,logger=logger)
+            evaluate_model(model, valid_triples, n_entities,
+                           device, logger=logger)
 
     torch.save({
         'entity_embeddings': model.ent_embeddings.state_dict(),
@@ -128,10 +140,12 @@ def train_incremental(
         'ent2id': ent2id,
         'rel2id': rel2id,
     }, save_path)
-    logger.write(f"✅ Incremental training completed and model saved as {save_path}")
+    logger.write(
+        f"Incremental training completed and model saved as {save_path}")
 
     logger.write("🧪 Final evaluation on test set:")
     evaluate_model(model, test_triples, n_entities, device, logger=logger)
+
 
 if __name__ == "__main__":
     log_path = "result/6.4/incre/res/training_incremental_log_spacy.txt"

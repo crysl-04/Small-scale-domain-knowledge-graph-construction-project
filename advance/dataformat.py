@@ -1,6 +1,7 @@
 import csv
 import os
 
+
 def convert_csv_to_tsv_inplace(file_path):
     # 读取原始 CSV 数据
     with open(file_path, 'r', encoding='utf-8') as infile:
@@ -24,7 +25,8 @@ def convert_csv_to_tsv_inplace(file_path):
         for line in cleaned_lines:
             outfile.write(line + '\n')
 
-    print(f"✅ 文件已覆盖为 TSV 格式: {file_path}")
+    print(f"文件已覆盖为 TSV 格式: {file_path}")
+
 
 # 示例调用
 convert_csv_to_tsv_inplace('result/6.4/incre/test_base.tsv')
@@ -35,4 +37,3 @@ convert_csv_to_tsv_inplace('result/6.4/incre/train_incremental.tsv')
 
 convert_csv_to_tsv_inplace('result/6.4/incre/valid_base.tsv')
 convert_csv_to_tsv_inplace('result/6.4/incre/valid_incremental.tsv')
-

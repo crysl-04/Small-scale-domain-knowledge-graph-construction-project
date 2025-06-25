@@ -81,10 +81,10 @@ def convert_to_spacy(sentences, output_path):
         doc_bin.add(doc)
 
     doc_bin.to_disk(output_path)
-    print(f"✅ 已保存: {output_path}")
+    print(f" 已保存: {output_path}")
 
 def process_split(split_name, save_dir="result/6.4/data"):
-    print(f"\n🚀 正在处理 split: {split_name}")
+    print(f"\n 正在处理 split: {split_name}")
     dataset = load_dataset("conll2003", split=split_name)
     sentences = parse_conll_dataset(dataset)
     os.makedirs(save_dir, exist_ok=True)

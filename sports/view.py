@@ -15,11 +15,11 @@ def visualize_triples(tsv_path, save=True):
             G.add_node(obj)
             G.add_edge(subj, obj, label=pred)
 
-    # 尝试使用 Graphviz 的布局（更整齐）
+    # 尝试使用 Graphviz 的布局
     try:
         pos = nx.nx_agraph.graphviz_layout(G, prog='dot')
     except:
-        print("⚠️ Graphviz 不可用，使用 spring_layout")
+        print("Graphviz 不可用，使用 spring_layout")
         pos = nx.spring_layout(G, k=0.5)
 
     # 可视化设置
@@ -40,7 +40,7 @@ def visualize_triples(tsv_path, save=True):
         os.makedirs(graph_dir, exist_ok=True)
         graph_path = os.path.join(graph_dir, f"{base_name}_graph.png")
         plt.savefig(graph_path, dpi=300)
-        print(f"📁 图谱已保存至: {graph_path}")
+        print(f"图谱已保存至: {graph_path}")
 
     plt.show()
 

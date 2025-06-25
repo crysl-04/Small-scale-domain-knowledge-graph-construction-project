@@ -2,7 +2,7 @@
 import re
 import spacy
 import os
-from extractors.extractor_base import BaseExtractor  # 根据你的项目路径调整导入
+from extractors.extractor_base import BaseExtractor  
 
 nlp = spacy.load("en_core_web_lg")
 

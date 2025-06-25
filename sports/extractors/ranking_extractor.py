@@ -42,7 +42,6 @@ class RankingExtractor(BaseExtractor):
         n = len(numbers)
         fields = self.TEMPLATE_MAP.get(n)
         if not fields:
-            # 这里可以改成日志或忽略
             return []
         triples = []
         for field, value in zip(fields, numbers):

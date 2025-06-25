@@ -4,6 +4,7 @@ from collections import defaultdict
 import json
 import pycountry
 
+
 def parse_conll_dataset(dataset_split):
     """
     dataset_split是load_dataset("conll2003", split=...)返回的Dataset对象
@@ -17,7 +18,8 @@ def parse_conll_dataset(dataset_split):
         if not line:
             if sentence["tokens"]:
                 sentences.append(sentence)
-                sentence = {"tokens": [], "pos_tags": [], "chunk_tags": [], "ner_tags": []}
+                sentence = {"tokens": [], "pos_tags": [],
+                            "chunk_tags": [], "ner_tags": []}
             continue
         if line.startswith("-DOCSTART-"):
             continue
@@ -42,17 +44,19 @@ countries.update({"UK", "U.K.", "USA", "US"})
 custom_countries = {"UK", "U.K.", "USA", "US"}
 
 for c in custom_countries:
-    status = "✅ 在集合中" if c in countries else "❌ 不在集合中"
+    status = "在集合中" if c in countries else "不在集合中"
     print(f"{c}: {status}")
 
-US: ❌ 不在集合中
-USA: ❌ 不在集合中
-U.K.: ❌ 不在集合中
-UK: ❌ 不在集合中
+US: 不在集合中
+USA: 不在集合中
+U.K.: 不在集合中
+UK: 不在集合中
 '''
+
 
 def preprocess_text(text):
     return text.replace("-", " ")
+
 
 def correct_gpe_labels(entities):
     corrected = []
@@ -63,6 +67,7 @@ def correct_gpe_labels(entities):
             corrected.append((text, label))
     return corrected
 
+
 def extract_entities_with_correction(text, nlp):
     text = preprocess_text(text)
     doc = nlp(text)
@@ -70,9 +75,11 @@ def extract_entities_with_correction(text, nlp):
     corrected_entities = correct_gpe_labels(entities)
     return corrected_entities
 
+
 def extract_entities(text, nlp):
     doc = nlp(text)
     return [(ent.text, ent.label_) for ent in doc.ents]
+
 
 def process_dataset(split_name, data, nlp, max_samples=None):
     entity_dict = defaultdict(list)
@@ -113,17 +120,14 @@ def process_dataset(split_name, data, nlp, max_samples=None):
     file_name_summary = f"result/6.4/entity_summary_{split_name}.json"
     with open(file_name_summary, "w", encoding="utf-8") as f:
         json.dump(output_data, f, indent=4, ensure_ascii=False)
-    print(f"✅ {split_name} 实体识别统计已保存到 '{file_name_summary}'")
+    print(f"{split_name} 实体识别统计已保存到 '{file_name_summary}'")
 
     # 保存逐句实体识别 JSON ⬇️⬇️⬇️
     file_name_sentence = f"result/6.4/entities_per_sentence_{split_name}.json"
     with open(file_name_sentence, "w", encoding="utf-8") as f:
         json.dump(sentence_entity_list, f, indent=4, ensure_ascii=False)
-    print(f"✅ {split_name} 逐句实体识别结果已保存到 '{file_name_sentence}'")
+    print(f"{split_name} 逐句实体识别结果已保存到 '{file_name_sentence}'")
 
-
-import json
-from collections import defaultdict
 
 def process_txt_file_for_ner(txt_path, nlp, split_name="custom", max_samples=None):
     entity_dict = defaultdict(list)
@@ -132,7 +136,7 @@ def process_txt_file_for_ner(txt_path, nlp, split_name="custom", max_samples=Non
     # 读取文本文件
     with open(txt_path, "r", encoding="utf-8") as f:
         lines = [line.strip() for line in f if line.strip()]
-    
+
     print(f"\n🔍 开始处理文本文件：{txt_path}，共 {len(lines)} 行")
 
     for i, line in enumerate(lines):
@@ -168,13 +172,13 @@ def process_txt_file_for_ner(txt_path, nlp, split_name="custom", max_samples=Non
     file_name_summary = f"result/6.4/dataself/entity_summary_{split_name}.json"
     with open(file_name_summary, "w", encoding="utf-8") as f:
         json.dump(output_data, f, indent=4, ensure_ascii=False)
-    print(f"✅ 实体识别统计已保存到 '{file_name_summary}'")
+    print(f"实体识别统计已保存到 '{file_name_summary}'")
 
     # 保存逐句识别结果
     file_name_sentence = f"result/6.4/dataself/entities_per_sentence_{split_name}.json"
     with open(file_name_sentence, "w", encoding="utf-8") as f:
         json.dump(sentence_entity_list, f, indent=4, ensure_ascii=False)
-    print(f"✅ 每行文本实体识别结果已保存到 '{file_name_sentence}'")
+    print(f"每行文本实体识别结果已保存到 '{file_name_sentence}'")
 
 
 def main():
@@ -211,14 +215,15 @@ def main():
     # process_dataset("test", test_data, nlp)
 
     # 处理自定义文本文件
-    process_txt_file_for_ner("result/6.4/dataself/sports_train_sentences.txt", nlp, split_name="sports_train")
+    process_txt_file_for_ner(
+        "result/6.4/dataself/sports_train_sentences.txt", nlp, split_name="sports_train")
 
-    process_txt_file_for_ner("result/6.4/dataself/sports_valid_sentences.txt", nlp, split_name="sports_valid")
+    process_txt_file_for_ner(
+        "result/6.4/dataself/sports_valid_sentences.txt", nlp, split_name="sports_valid")
 
-    process_txt_file_for_ner("result/6.4/dataself/sports_test_sentences.txt", nlp, split_name="sports_test")
+    process_txt_file_for_ner(
+        "result/6.4/dataself/sports_test_sentences.txt", nlp, split_name="sports_test")
 
 
 if __name__ == "__main__":
     main()
-
-

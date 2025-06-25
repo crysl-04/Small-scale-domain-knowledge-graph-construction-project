@@ -1,5 +1,6 @@
 import os
 
+
 def load_kg(file_path):
     triples = []
     with open(file_path, 'r', encoding='utf-8') as f:
@@ -28,25 +29,28 @@ def load_id_file(file_path):
             id_map[item] = int(idx)
     return id_map
 
+
 def save2id(file_path, items):
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(str(len(items)) + "\n")
         for item, idx in items.items():
             f.write(f"{item}\t{idx}\n")
 
+
 def save_kg(file_path, triples):
     with open(file_path, "w", encoding="utf-8") as f:
         for h, r, t in triples:
             f.write(f"{h}\t{r}\t{t}\n")
 
+
 if __name__ == "__main__":
     base_kg_path = "result/sampletxt2/sports_test_triples.tsv"
     new_kg_path = "result/sampletxt2/sports_test_add_data.tsv"
     merged_kg_path = "result/sampletxt2/merged_kg.txt"
-    
+
     base_entity2id_path = "result/sampletxt2/base_entity2id.txt"
     base_relation2id_path = "result/sampletxt2/base_relation2id.txt"
-    
+
     merged_entity2id_path = "result/sampletxt2/merged_entity2id.txt"
     merged_relation2id_path = "result/sampletxt2/merged_relation2id.txt"
 
@@ -78,6 +82,7 @@ if __name__ == "__main__":
     print(f"Merged KG saved to {merged_kg_path}")
     print(f"New entity2id saved to {merged_entity2id_path}")
     print(f"New relation2id saved to {merged_relation2id_path}")
+
 
 def merge_kg_and_ids(base_kg_paths, new_kg_paths, base_entity2id_path, base_relation2id_path,
                      merged_kg_paths, merged_entity2id_path, merged_relation2id_path):
@@ -114,7 +119,7 @@ def merge_kg_and_ids(base_kg_paths, new_kg_paths, base_entity2id_path, base_rela
     save2id(merged_entity2id_path, entity2id)
     save2id(merged_relation2id_path, relation2id)
 
-    print("✅ KG triples and IDs merged and saved.")
+    print("KG triples and IDs merged and saved.")
 
 
 if __name__ == "__main__":

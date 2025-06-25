@@ -55,7 +55,7 @@ def main():
             triples = extractor.extract(article)
             if triples:
                 extractor_counts[extractor.name] += len(triples)
-                print(f"\n👉 Extracted by [{extractor.name}]:")
+                print(f"\nExtracted by [{extractor.name}]:")
                 for triple in triples:
                     print("   -", triple)
                     all_triples.append(triple)  # 直接添加三元组 (subj, pred, obj)
@@ -71,7 +71,7 @@ def main():
     for name, count in extractor_counts.items():
         print(f"  - {name}: {count} triples extracted")
 
-    print(f"\n📝 All triples written to: {output_path}")
+    print(f"\nAll triples written to: {output_path}")
 
 
 if __name__ == "__main__":

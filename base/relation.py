@@ -4,12 +4,15 @@ from collections import defaultdict
 import pandas as pd
 
 # --- 你的 get_complete_entity 函数 ---
+
+
 def get_complete_entity(token):
     if token.pos_ not in ("NOUN", "PROPN"):
         return token.text
     if token.dep_ == "appos":
         token = token.head
-    modifiers = [child for child in token.children if child.dep_ in ("compound", "amod")]
+    modifiers = [child for child in token.children if child.dep_ in (
+        "compound", "amod")]
     core_tokens = modifiers + [token]
     core_tokens = sorted(core_tokens, key=lambda t: t.i)
     phrase = " ".join(t.text for t in core_tokens)
@@ -29,8 +32,10 @@ def extract_T1(doc):
             relation = "not " + token.lemma_ if is_negated else token.lemma_
             for s in subj:
                 for o in obj:
-                    triples.append((get_complete_entity(s), relation, get_complete_entity(o)))
+                    triples.append((get_complete_entity(
+                        s), relation, get_complete_entity(o)))
     return triples
+
 
 def extract_T2(doc):
     triples = []
@@ -39,25 +44,32 @@ def extract_T2(doc):
             is_negated = any(child.dep_ == "neg" for child in token.children)
             relation = "not " + token.lemma_ if is_negated else token.lemma_
             subj = [child for child in token.children if child.dep_ == "nsubj"]
-            comp = [child for child in token.children if child.dep_ in ("attr", "oprd")]
+            comp = [child for child in token.children if child.dep_ in (
+                "attr", "oprd")]
             for s in subj:
                 for c in comp:
-                    triples.append((get_complete_entity(s), relation, get_complete_entity(c)))
+                    triples.append((get_complete_entity(
+                        s), relation, get_complete_entity(c)))
     return triples
+
 
 def extract_T3(doc):
     triples = []
     for token in doc:
         if token.pos_ == "VERB":
             is_negated = any(child.dep_ == "neg" for child in token.children)
-            subjects = [child for child in token.children if child.dep_ == "nsubj"]
+            subjects = [
+                child for child in token.children if child.dep_ == "nsubj"]
             for prep in [child for child in token.children if child.dep_ == "prep"]:
                 pobj = [child for child in prep.children if child.dep_ == "pobj"]
                 for subj in subjects:
                     for obj in pobj:
-                        relation = ("not " if is_negated else "") + token.lemma_ + " " + prep.text
-                        triples.append((get_complete_entity(subj), relation, get_complete_entity(obj)))
+                        relation = ("not " if is_negated else "") + \
+                            token.lemma_ + " " + prep.text
+                        triples.append((get_complete_entity(
+                            subj), relation, get_complete_entity(obj)))
     return triples
+
 
 def extract_T4(doc):
     triples = []
@@ -71,8 +83,10 @@ def extract_T4(doc):
                 pobj = [c for c in a.children if c.dep_ == "pobj"]
                 for s in subj:
                     for o in pobj:
-                        triples.append((get_complete_entity(o), relation, get_complete_entity(s)))
+                        triples.append((get_complete_entity(
+                            o), relation, get_complete_entity(s)))
     return triples
+
 
 def extract_T6(doc):
     triples = []
@@ -87,8 +101,10 @@ def extract_T6(doc):
                 all_objs = [d] + conj
                 for s in subj:
                     for o in all_objs:
-                        triples.append((get_complete_entity(s), relation, get_complete_entity(o)))
+                        triples.append((get_complete_entity(
+                            s), relation, get_complete_entity(o)))
     return triples
+
 
 def extract_T7(doc):
     triples = []
@@ -103,8 +119,10 @@ def extract_T7(doc):
                 obj = [child for child in token.children if child.dep_ == "dobj"]
                 for ss in all_subj:
                     for o in obj:
-                        triples.append((get_complete_entity(ss), relation, get_complete_entity(o)))
+                        triples.append((get_complete_entity(
+                            ss), relation, get_complete_entity(o)))
     return triples
+
 
 def extract_T9(doc):
     triples = []
@@ -112,10 +130,13 @@ def extract_T9(doc):
         if token.dep_ in ("prep", "dative"):
             for pobj in [child for child in token.children if child.dep_ == "pobj"]:
                 for relcl in [child for child in pobj.children if child.dep_ == "relcl"]:
-                    is_negated = any(child.dep_ == "neg" for child in relcl.children)
+                    is_negated = any(
+                        child.dep_ == "neg" for child in relcl.children)
                     relation = "not " + relcl.lemma_ if is_negated else relcl.lemma_
-                    subj = [child for child in relcl.children if child.dep_ in ("nsubj", "nsubjpass")]
-                    obj = [child for child in relcl.children if child.dep_ in ("dobj", "attr", "pobj")]
+                    subj = [child for child in relcl.children if child.dep_ in (
+                        "nsubj", "nsubjpass")]
+                    obj = [child for child in relcl.children if child.dep_ in (
+                        "dobj", "attr", "pobj")]
                     for s in subj:
                         for o in obj:
                             if s.text.lower() in ("who", "that", "which"):
@@ -124,16 +145,20 @@ def extract_T9(doc):
                                 triples.append((s.text, relation, o.text))
     return triples
 
+
 def extract_T10_recover_from_noun_root(doc):
     triples = []
     for token in doc:
         if token.dep_ == "ROOT" and token.pos_ == "NOUN":
-            verb_like = [child for child in token.children if child.dep_ == "compound"]
+            verb_like = [
+                child for child in token.children if child.dep_ == "compound"]
             subjects = []
             for subj in [child for child in token.children if child.dep_ in ("nmod", "nsubj")]:
                 subjects.append(subj)
-                subjects.extend([conj for conj in subj.children if conj.dep_ == "conj"])
-            objects = [token] + [child for child in token.children if child.dep_ == "conj"]
+                subjects.extend(
+                    [conj for conj in subj.children if conj.dep_ == "conj"])
+            objects = [token] + \
+                [child for child in token.children if child.dep_ == "conj"]
             for pred in verb_like:
                 for subj in subjects:
                     for obj in objects:
@@ -142,16 +167,19 @@ def extract_T10_recover_from_noun_root(doc):
                         triples.append((subj.text, pred.lemma_, obj.text))
     return triples
 
+
 def extract_E5(doc):
     triples = []
     for token in doc:
         if token.dep_ == "xcomp" and token.head.pos_ == "VERB":
-            subject_tokens = [t for t in doc if t.i < token.i and t.head == token.head]
+            subject_tokens = [t for t in doc if t.i <
+                              token.i and t.head == token.head]
             subject_text = " ".join([t.text for t in subject_tokens])
             obj = find_obj_text(token)
             if subject_text and obj:
                 triples.append((subject_text, token.lemma_, obj))
     return triples
+
 
 def find_obj_text(verb_token):
     for child in verb_token.children:
@@ -159,19 +187,24 @@ def find_obj_text(verb_token):
             return child.text
     return ""
 
+
 def extract_T13(doc):
     triples = []
     for token in doc:
         if token.dep_ == "ROOT":
             is_negated = any(child.dep_ == "neg" for child in token.children)
             relation = "not " + token.lemma_ if is_negated else token.lemma_
-            subj_clause = [child for child in token.children if child.dep_ == "csubj"]
-            obj = [child for child in token.children if child.dep_ in ("attr", "dobj")]
+            subj_clause = [
+                child for child in token.children if child.dep_ == "csubj"]
+            obj = [child for child in token.children if child.dep_ in (
+                "attr", "dobj")]
             for c in subj_clause:
                 subj_text = " ".join([t.text for t in c.subtree])
                 for o in obj:
-                    triples.append((subj_text, relation, get_complete_entity(o)))
+                    triples.append(
+                        (subj_text, relation, get_complete_entity(o)))
     return triples
+
 
 def extract_T14(doc):
     triples = []
@@ -179,18 +212,21 @@ def extract_T14(doc):
         if token.lemma_ == "be" and any(child.lower_ == "there" and child.dep_ == "expl" for child in token.children):
             is_negated = any(child.dep_ == "neg" for child in token.children)
             relation_base = "not exist" if is_negated else "exist"
-            subj = next((child for child in token.children if child.dep_ in ("attr", "nsubj") and child.lower_ != "there"), None)
+            subj = next((child for child in token.children if child.dep_ in (
+                "attr", "nsubj") and child.lower_ != "there"), None)
             if subj:
                 relation = relation_base
                 location = ""
                 for prep in subj.children:
                     if prep.dep_ == "prep":
-                        pobj = next((c for c in prep.children if c.dep_ == "pobj"), None)
+                        pobj = next(
+                            (c for c in prep.children if c.dep_ == "pobj"), None)
                         if pobj:
                             relation = f"{relation_base} in {prep.text} {pobj.text}"
                             location = pobj.text
                 triples.append((get_complete_entity(subj), relation, location))
     return triples
+
 
 # --- 抽取器列表 ---
 active_extractors = [
@@ -202,7 +238,7 @@ active_extractors = [
 # # ####### 测试 ##########
 # examples = [
 #     "Syria accused Israel on Wednesday of launching a hysterical campaign against it after Israeli television reported that Damascus had recently test fired a missile ."
-    
+
 #     # "The cat chased the mouse.",  # T1
 #     # "The cat did not chase the mouse.",  # T1-Neg
 #     # "She is a doctor.",  # T2
@@ -266,6 +302,8 @@ active_extractors = [
 # run_all_extractors_with_dedup(examples, active_extractors)
 
 # --- 去重函数 ---
+
+
 def deduplicate_triples(triples):
     seen = set()
     unique = []
@@ -276,6 +314,8 @@ def deduplicate_triples(triples):
     return unique
 
 # --- 读取实体文件，构建有效实体集合 ---
+
+
 def load_valid_entities(entity_file):
     with open(entity_file, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -289,6 +329,7 @@ def load_valid_entities(entity_file):
             entities.update(info.get("examples", []))
     return entities
 
+
 # --- 过滤代词列表 ---
 PRONOUNS = {
     "i", "you", "he", "she", "it", "we", "they",
@@ -297,10 +338,14 @@ PRONOUNS = {
     "this", "that", "these", "those",
     "who", "whom", "whose", "which", "what"
 }
+
+
 def is_pronoun(entity):
     return entity.lower().strip() in PRONOUNS
 
 # --- 主抽取函数，结合实体过滤 ---
+
+
 def extract_relation_tuples(text, nlp, valid_entities):
     all_triples = []
     doc = nlp(text)
@@ -316,7 +361,7 @@ def extract_relation_tuples(text, nlp, valid_entities):
         if is_pronoun(subj) or is_pronoun(obj):
             continue
 
-        # # ✅ 新增：只保留在实体集合中的三元组
+        # # 新增：只保留在实体集合中的三元组
         # if subj not in valid_entities or obj not in valid_entities:
         #     continue
 
@@ -325,6 +370,7 @@ def extract_relation_tuples(text, nlp, valid_entities):
             final_triples.append(triple)
 
     return final_triples
+
 
 def extract_relation_tuples_in_entity(text, nlp, valid_entities):
     all_triples = []
@@ -341,7 +387,7 @@ def extract_relation_tuples_in_entity(text, nlp, valid_entities):
         if is_pronoun(subj) or is_pronoun(obj):
             continue
 
-        # # ✅ 新增：只保留在实体集合中的三元组
+        # # 新增：只保留在实体集合中的三元组
         if subj not in valid_entities or obj not in valid_entities:
             continue
 
@@ -351,7 +397,6 @@ def extract_relation_tuples_in_entity(text, nlp, valid_entities):
 
     return final_triples
 
-import json
 
 def process_dataset(split_name, nlp, valid_entities):
     import json
@@ -372,10 +417,10 @@ def process_dataset(split_name, nlp, valid_entities):
     all_tuples_entity = []
 
     with open(input_file, "r", encoding="utf-8") as fin, \
-         open(output_file, "w", encoding="utf-8") as fout, \
-         open(output_file_entity, "w", encoding="utf-8") as fout_entity, \
-         open(extracted_sentences_file, "w", encoding="utf-8") as fsent, \
-         open(extracted_sentences_file_entity, "w", encoding="utf-8") as fsent_entity:
+            open(output_file, "w", encoding="utf-8") as fout, \
+            open(output_file_entity, "w", encoding="utf-8") as fout_entity, \
+            open(extracted_sentences_file, "w", encoding="utf-8") as fsent, \
+            open(extracted_sentences_file_entity, "w", encoding="utf-8") as fsent_entity:
 
         for line in fin:
             text = line.strip()
@@ -384,30 +429,35 @@ def process_dataset(split_name, nlp, valid_entities):
             total_sentences += 1
 
             triples = extract_relation_tuples(text, nlp, valid_entities)
-            triples_entity = extract_relation_tuples_in_entity(text, nlp, valid_entities)
+            triples_entity = extract_relation_tuples_in_entity(
+                text, nlp, valid_entities)
 
             if triples:
                 extracted_count += 1
-                fout.write(json.dumps({"text": text, "triples": triples}, ensure_ascii=False) + "\n")
+                fout.write(json.dumps(
+                    {"text": text, "triples": triples}, ensure_ascii=False) + "\n")
                 fsent.write(text + "\n")
                 for triple in triples:
                     if isinstance(triple, dict):
-                        all_tuples.append((triple["head"], triple["relation"], triple["tail"]))
+                        all_tuples.append(
+                            (triple["head"], triple["relation"], triple["tail"]))
                     else:
                         all_tuples.append(triple)
 
             if triples_entity:
-                fout_entity.write(json.dumps({"text": text, "triples": triples_entity}, ensure_ascii=False) + "\n")
+                fout_entity.write(json.dumps(
+                    {"text": text, "triples": triples_entity}, ensure_ascii=False) + "\n")
                 fsent_entity.write(text + "\n")
                 for triple in triples_entity:
                     if isinstance(triple, dict):
-                        all_tuples_entity.append((triple["head"], triple["relation"], triple["tail"]))
+                        all_tuples_entity.append(
+                            (triple["head"], triple["relation"], triple["tail"]))
                     else:
                         all_tuples_entity.append(triple)
 
-    print(f"✅ [{split_name}] 总句子数: {total_sentences}")
-    print(f"✅ [{split_name}] 提取出三元组的句子数: {extracted_count}")
-    print(f"✅ [{split_name}] 提取比例: {extracted_count / total_sentences:.2%}")
+    print(f"[{split_name}] 总句子数: {total_sentences}")
+    print(f"[{split_name}] 提取出三元组的句子数: {extracted_count}")
+    print(f"[{split_name}] 提取比例: {extracted_count / total_sentences:.2%}")
 
     # 保存两个csv文件
     pd.DataFrame(all_tuples, columns=["entity1", "relation", "entity2"]) \
@@ -415,23 +465,21 @@ def process_dataset(split_name, nlp, valid_entities):
     pd.DataFrame(all_tuples_entity, columns=["entity1", "relation", "entity2"]) \
         .to_csv(csv_output_file_entity, index=False, encoding="utf-8-sig")
 
-    print(f"✅ [{split_name}] 三元组保存到 CSV 文件: {csv_output_file}")
-    print(f"✅ [{split_name}] 实体内三元组保存到 CSV 文件: {csv_output_file_entity}")
-    print(f"✅ [{split_name}] 抽取成功的句子保存到文本文件: {extracted_sentences_file}")
-    print(f"✅ [{split_name}] 实体内抽取成功的句子保存到文本文件: {extracted_sentences_file_entity}")
-
+    print(f"[{split_name}] 三元组保存到 CSV 文件: {csv_output_file}")
+    print(f"[{split_name}] 实体内三元组保存到 CSV 文件: {csv_output_file_entity}")
+    print(f"[{split_name}] 抽取成功的句子保存到文本文件: {extracted_sentences_file}")
+    print(f"[{split_name}] 实体内抽取成功的句子保存到文本文件: {extracted_sentences_file_entity}")
 
 
 # def test_single_sentence(text, nlp, valid_entities):
-#     print(f"📌 输入句子: {text}")
+#     print(f"输入句子: {text}")
 #     triples = extract_relation_tuples(text, nlp, valid_entities)
 #     if triples:
-#         print("✅ 抽取出的三元组:")
+#         print("抽取出的三元组:")
 #         for subj, rel, obj in triples:
 #             print(f"  ({subj}, {rel}, {obj})")
 #     else:
-#         print("❌ 没有抽取出三元组")
-
+#         print("没有抽取出三元组")
 
 if __name__ == "__main__":
     nlp = spacy.load("en_core_web_lg")
@@ -469,8 +517,7 @@ Midfielders - Bledar Kola , Altin Haxhi , Sokol Prenga , Ervin Fakaj
 Forwards - Altin Rraklli , Viktor Paco , Fatmir Vata , Erjon Bogdani .
 """
 
-    triples = extract_relation_tuples(text,nlp, valid_entities)
+    triples = extract_relation_tuples(text, nlp, valid_entities)
     print("抽取出的三元组:")
     for subj, rel, obj in triples:
         print(f"  ({subj}, {rel}, {obj})")
-
